@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaborLens case study</title>
+<meta name="description" content="Case study: LaborLens, an AI assistant that answers questions about AI and jobs from governed BLS, O*NET and AI-exposure data, and the evidence for where it can and cannot be trusted.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1424);--ink:light-dark(#000000,#eef1f7);--sub:light-dark(#5a6270,#a9b1c0);--foot:light-dark(#757575,#8a92a2);--navy:#021861;--cobalt:light-dark(#255dce,#7fa6f5);--pale:light-dark(#cadcfc,#2b3f6e);--panel:light-dark(#f4f6fa,#18213a);--rule:light-dark(#c9d0dc,#2c3650)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+h1{font-size:clamp(32px,4.6vw,48px);line-height:1.08;margin:0 0 14px;max-width:22ch}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 8px}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.lede{font-weight:700;font-size:17px;max-width:68ch;margin:0 0 10px}
+.by{color:var(--sub);font-size:14px;margin:0}
+.sub{font-weight:700;margin:0 0 14px;max-width:70ch}
+p,li{max-width:70ch}
+section{border-top:1px solid var(--rule)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:28px;align-items:stretch}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.flow{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.flow li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:6px;max-width:none}
+.flow li b{font-family:Georgia,serif;font-size:17px}
+.flow .v{background:var(--panel);border-left:6px solid var(--navy)}
+:root:not([data-theme=light]) .flow .v{border-left-color:light-dark(var(--navy),#7fa6f5)}
+.flow .i{background:var(--pale);border-left:6px solid var(--cobalt)}
+.flow small{display:block;color:var(--sub);font-size:13px}
+.key{background:var(--panel);border-radius:6px;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.big{font-size:clamp(48px,7vw,72px);line-height:1;color:var(--cobalt)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--sub);font-size:13px;margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend .lv::before{background:var(--panel);border-left:4px solid var(--navy)}
+.legend .li::before{background:var(--pale);border-left:4px solid var(--cobalt)}
+ol.build{padding-left:1.2em}ol.build li{margin-bottom:8px}
+pre{background:var(--panel);padding:14px 16px;border-radius:6px;overflow-x:auto;font-size:14px;margin:0}
+.code{position:relative;margin:14px 0}
+.copy{position:absolute;top:6px;right:6px;min-height:36px;padding:6px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:4px;font:13px Arial,sans-serif;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-size:13px;color:var(--sub);text-align:left;font-weight:700;padding:8px 10px;border-bottom:1px solid var(--rule)}
+td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.bars{display:grid;gap:10px;margin:16px 0 6px;max-width:640px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.track{background:var(--panel);height:22px;border-radius:3px;overflow:hidden}
+.fill{height:100%;background:var(--pale)}.fill.c{background:var(--cobalt)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+.cap{color:var(--sub);font-size:13px;margin:4px 0 0}
+.conclusion{background:var(--navy);color:#fff;border-radius:6px;padding:20px 24px;font-family:Georgia,serif;font-size:clamp(18px,2.2vw,22px);line-height:1.35;margin:18px 0 0;max-width:none}
+a{color:var(--cobalt)}
+footer{color:var(--foot);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--sub)}.stack td:empty{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 4em}}
+@media print{
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#000;--sub:#5a6270;--foot:#757575;--cobalt:#255dce;--pale:#cadcfc;--panel:#f4f6fa;--rule:#c9d0dc}
+@page{size:letter;margin:0.6in}
+body{font-size:9.5pt;line-height:1.4}.band{padding:8px 0}.copy,.pdf{display:none}
+h1{font-size:21pt;margin-bottom:6px}h2{font-size:13.5pt;break-after:avoid;margin-bottom:4px}.big{font-size:38pt}
+.sub,.lede{font-size:10pt;margin-bottom:6px}.hero{margin-top:10px;gap:16px}.flow{gap:5px}.flow li{padding:6px 10px}.flow li b{font-size:11pt}.flow small{font-size:8.5pt}
+ol.build li{margin-bottom:3px}pre{font-size:8.5pt;padding:8px 10px;white-space:pre-wrap;overflow:visible}.scroll{overflow:visible}td,th{padding:5px 8px}table{font-size:9pt}.key{padding:12px}.conclusion{font-size:12pt;padding:12px 16px}p{margin:4px 0}ul{margin:4px 0}
+section,.hero,table,.bars,.code,.conclusion{break-inside:avoid}
+.hero{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:#255dce}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div class="band"><div class="wrap">
+  <h1>LaborLens: answers about AI and jobs that show what they know and what they don't</h1>
+  <p class="lede">A multi-agent assistant over governed BLS, O*NET and AI-exposure data. Code computes the facts and checks every number in an answer. A blind comparison with plain Claude shows where that is not yet enough.</p>
+  <p class="by">Kiran Rao · AI Engineer portfolio · December 2026 <span class="pdf">· <a href="laborlens-case-study.pdf">PDF version</a></span></p>
+
+  <div class="hero">
+    <div>
+      <ol class="flow" aria-label="How a question flows through LaborLens">
+        <li class="v"><b>Data</b><span>BLS pay and 2025–35 projections, O*NET tasks, five AI exposure measures<small>Delta tables with release checks; governed metric views</small></span></li>
+        <li class="v"><b>Tools</b><span>MCP servers for metrics, research, news and approved writes<small>Read-only SQL guard; every citation logged</small></span></li>
+        <li class="i"><b>Agents</b><span>A planner and four subagents, Claude Sonnet 4.6 on AWS Bedrock<small>Each held to its own tools in code</small></span></li>
+        <li class="v"><b>Facts card</b><span>Outlook, AI exposure, pay and one advice line, computed by code<small>The same facts every time for the same data</small></span></li>
+        <li class="i"><b>Answer</b><span>Plain-language explanation with citations<small>Written by the model, then checked: numbers, citations, contradictions</small></span></li>
+      </ol>
+      <div class="legend"><span class="lv">Verified by records or code</span><span class="li">Written by the model</span></div>
+    </div>
+    <div class="key">
+      <div class="big">57 → 0</div>
+      <div><b>Facts cards that contradicted their own outlook,</b> out of 32,080 built across the whole input space: before the fix, and after.</div>
+      <p class="cap">Measured by scripts/plausibility_audit.py, 2026-12-18</p>
+    </div>
+  </div>
+</div></div>
+
+<section class="band"><div class="wrap">
+  <h2>People decide careers and hiring on fluent, unsourced claims about AI</h2>
+  <p class="sub">The evidence exists, but it is scattered across government tables and research that rank jobs differently.</p>
+  <p>A paralegal wondering whether to retrain, a student choosing a major and a bookkeeping firm deciding whether to hire all ask the same thing: will AI take this job? A general chatbot answers fluently. In my blind test, 9 of plain Claude's 16 confirmed errors were claims that AI is replacing jobs, with no source behind them. The real evidence is public but scattered across BLS pay and 2025–35 projections, O*NET job tasks, and five published AI exposure measures. People join those by hand, if at all.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Code computes the facts, the model explains them, code checks the answer</h2>
+  <p class="sub">Five layers, each with one job.</p>
+  <ol class="build">
+    <li><b>Data.</b> BLS OEWS (May 2025), BLS Employment Projections 2025–35, O*NET, and five exposure measures (Eloundou et al. 2023, two methods; Microsoft 2025; Anthropic Economic Index, two measures). They are loaded into bronze, silver and gold Delta tables on Databricks; release checks stop the build if coverage drops. Unity Catalog metric views sit on top.</li>
+    <li><b>Tools.</b> MCP servers on Databricks Apps: metrics (governed queries plus a guarded SQL path), research (cited passages from public reports), news (an allowlist of publishers) and actions (writes need a human click).</li>
+    <li><b>Agents.</b> Claude Sonnet 4.6 on AWS Bedrock through the Claude Agent SDK: a planner and four subagents, each held to its own tools in code.</li>
+    <li><b>Checks.</b> A facts card per job computed from the data. Every number in the answer must match a tool result, every citation must have been retrieved this turn, and sentences that contradict the card are sent back or removed.</li>
+    <li><b>Delivery.</b> FastAPI with server-sent events on EC2 (Terraform), and CI/CD that releases only when the server reports healthy. Every answer is an MLflow trace.</li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Self-contradicting facts cards went from 57 to 0</h2>
+  <p class="sub">A blind review found one bad advice line; a script then measured how often it fired and proved the fix.</p>
+  <p>On cards where BLS projects "little or no change", the advice said "BLS's outlook and AI overlap both point to change". I wrote a plausibility audit that builds 32,080 facts cards across the whole input space and checks six invariants. On the old code, 57 cards contradicted their own outlook; after the fix, 0. The audit now runs in the project's honesty gate on every run.</p>
+  <div class="code"><button class="copy" type="button" id="copy1" data-for="c1">Copy</button><pre id="c1">$ uv run python scripts/plausibility_audit.py
+PASS  I3 advice never says BLS points to change when the card says little or no change: 0 of 32,080 cards break it
+        (on the code before the fix: 57 of 32,080)</pre></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What the system knows, and what it only says</h2>
+  <p class="sub">Numbers are verified; prose is inferred and checked, not trusted.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Verified by records or code</th><th>Inferred by the model</th><th>The author's choices</th></tr></thead>
+    <tbody>
+      <tr><td>Every number on the facts card (BLS records; published exposure measures ranked in SQL)</td><td>The answer's paragraphs</td><td>The advice rules for each stance</td></tr>
+      <tr><td>The card's outlook wording and exposure band</td><td>Summaries of research passages</td><td>The bar of 16 of 20 clean answers</td></tr>
+      <tr><td>Tables and charts (registered query results; the model cannot type numbers into them)</td><td>The blind rounds' verdicts (Claude reviewer agents, counted by script)</td><td>Which sources are in the corpus</td></tr>
+      <tr><td>That each number in the prose matches a tool result, and each citation was retrieved</td><td>That the sentence says what the source says</td><td></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>It lost a blind round to plain Claude, and the reasons are specific</h2>
+  <p class="sub">Same 10 questions asked twice, one reference for both, the rule written before any answer.</p>
+  <div class="bars" role="img" aria-label="Answers with no confirmed false or misleading statement: LaborLens 4 of 20, plain Claude 8 of 20">
+    <div class="bar"><span>LaborLens</span><div class="track"><div class="fill c" style="width:20%"></div></div><em>4 of 20</em></div>
+    <div class="bar"><span>Plain Claude</span><div class="track"><div class="fill" style="width:40%"></div></div><em>8 of 20</em></div>
+  </div>
+  <p class="cap">Answers with no confirmed false or misleading statement. Verdicts by Claude reviewer agents, counted by script.</p>
+  <ul>
+    <li><b>More claims, more chances to slip:</b> LaborLens answers carry a median of 40 figures each, against 1.</li>
+    <li><b>Prose that outruns the facts:</b> citations stretched beyond their source (7 of 24 findings) and sentences that contradict the card (8 of 24).</li>
+    <li><b>Platform limits:</b> Databricks Free Edition stops compute for days at a time. The app then says it can't reach its data rather than answer from memory, and a deploy can stall half-way: the fix above is merged but not yet live.</li>
+    <li><b>Edges found by attacking it:</b> 24 break attempts caught 21. The 3 that got through are named gaps, including a double write under simultaneous approvals. Impossible inputs (a 120% percentile) are scored instead of rejected.</li>
+  </ul>
+  <p class="conclusion">The one limitation it cannot verify: that its own explanation is true. Code proves the numbers match the data, the citations were retrieved, and a named set of contradictions is absent; it cannot prove the rest of the prose.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Try it with three commands</h2>
+  <p class="sub">No model and no credentials needed for the checks.</p>
+  <div class="code"><button class="copy" type="button" id="copy2" data-for="c2">Copy</button><pre id="c2">uv sync &amp;&amp; uv run pytest -q tests          # 364 passed, 49 skipped; no model, no credentials
+uv run python scripts/run_gates.py         # privacy, honesty and test gates, with an audit and a log entry
+uv run python scripts/break_attempts.py    # 24 attempts to get a wrong answer past the checks</pre></div>
+  <p>Pull request with the full validation: <a href="https://github.com/kiranss777/laborlens/pull/16">kiranss777/laborlens#16</a>. The repository is private; access on request.</p>
+  <footer><p>Source: LaborLens repository, branch contrib/kiran-r-validation; figures from scripts/plausibility_audit.py, scripts/break_attempts.py and reports/baseline-2026-12-10, run 2026-12-10 and 2026-12-18.</p></footer>
+</div></section>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const text = document.getElementById(b.dataset.for).textContent;
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+      catch { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+    });
+  }
+}
+</script>
+</body>
+</html>
