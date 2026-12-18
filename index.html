@@ -147,7 +147,7 @@ a{color:#255dce}
   <ul>
     <li><b>More claims, more chances to slip:</b> LaborLens answers carry a median of 40 figures each, against 1.</li>
     <li><b>Prose that outruns the facts:</b> citations stretched beyond their source (7 of 24 findings) and sentences that contradict the card (8 of 24).</li>
-    <li><b>Platform limits:</b> Databricks Free Edition stops compute for days at a time. The app then says it can't reach its data rather than answer from memory, and a deploy can stall half-way: the fix above is merged but not yet live.</li>
+    <li><b>Platform limits:</b> on Databricks Free Edition the data Apps stop and the automatic restart doesn't work, so I start them by hand, about once a day. While they are down the app says it can't reach its data rather than answer from memory, and a deploy can stall half-way: the fix above waited a day to go live.</li>
     <li><b>Edges found by attacking it:</b> 24 break attempts caught 21. The 3 that got through are named gaps, including a double write under simultaneous approvals. Impossible inputs (a 120% percentile) are scored instead of rejected.</li>
   </ul>
   <p class="conclusion">The one limitation it cannot verify: that its own explanation is true. Code proves the numbers match the data, the citations were retrieved, and a named set of contradictions is absent; it cannot prove the rest of the prose.</p>
@@ -157,7 +157,7 @@ a{color:#255dce}
   <h2>Try it on the live site</h2>
   <p class="sub">LaborLens is a website, not something to install.</p>
   <p>Go to <a href="https://laborlens.duckdns.org">laborlens.duckdns.org</a> and sign in with Google; I approve new accounts. Ask about any job, in any US state or metro area.</p>
-  <p class="cap">Since 11 December 2026 the site can't answer: its data layer runs on Databricks Free Edition, which pauses an account's compute after an unpublished usage limit. Until it is back, the site says it can't reach its data instead of guessing.</p>
+  <p class="cap">The site answers only while its two Databricks Apps are running. On Databricks Free Edition they stop and don't restart automatically, so I start them by hand, about once a day; when they're down, the site says it can't reach its data instead of guessing.</p>
   <footer><p>Source: figures from the project's own test and audit runs, 10 and 18 December 2026.</p></footer>
 </div></section>
 
