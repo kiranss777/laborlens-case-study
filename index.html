@@ -118,8 +118,7 @@ a{color:#255dce}
   <h2>Self-contradicting facts cards went from 57 to 0</h2>
   <p class="sub">A blind review found one bad advice line; a script then measured how often it fired and proved the fix.</p>
   <p>On cards where BLS projects "little or no change", the advice said "BLS's outlook and AI overlap both point to change". I wrote a plausibility audit that builds 32,080 facts cards across the whole input space and checks six invariants. On the old code, 57 cards contradicted their own outlook; after the fix, 0. The audit now runs in the project's honesty gate on every run.</p>
-  <div class="code"><button class="copy" type="button" id="copy1" data-for="c1">Copy</button><pre id="c1">$ uv run python scripts/plausibility_audit.py
-PASS  I3 advice never says BLS points to change when the card says little or no change: 0 of 32,080 cards break it
+  <div class="code"><pre id="c1">PASS  I3 advice never says BLS points to change when the card says little or no change: 0 of 32,080 cards break it
         (on the code before the fix: 57 of 32,080)</pre></div>
 </div></section>
 
@@ -155,13 +154,11 @@ PASS  I3 advice never says BLS points to change when the card says little or no 
 </div></section>
 
 <section class="band"><div class="wrap">
-  <h2>Try it with three commands</h2>
-  <p class="sub">No model and no credentials needed for the checks.</p>
-  <div class="code"><button class="copy" type="button" id="copy2" data-for="c2">Copy</button><pre id="c2">uv sync &amp;&amp; uv run pytest -q tests          # 364 passed, 49 skipped; no model, no credentials
-uv run python scripts/run_gates.py         # privacy, honesty and test gates, with an audit and a log entry
-uv run python scripts/break_attempts.py    # 24 attempts to get a wrong answer past the checks</pre></div>
-  <p>Pull request with the full validation: <a href="https://github.com/kiranss777/laborlens/pull/16">kiranss777/laborlens#16</a>. The repository is private; access on request.</p>
-  <footer><p>Source: LaborLens repository, branch contrib/kiran-r-validation; figures from scripts/plausibility_audit.py, scripts/break_attempts.py and reports/baseline-2026-12-10, run 2026-12-10 and 2026-12-18.</p></footer>
+  <h2>Try it on the live site</h2>
+  <p class="sub">LaborLens is a website, not something to install.</p>
+  <p>Go to <a href="https://laborlens.duckdns.org">laborlens.duckdns.org</a> and sign in with Google; I approve new accounts. Ask about any job, in any US state or metro area.</p>
+  <p class="cap">Since 11 December 2026 the site can't answer: its data layer runs on Databricks Free Edition, which pauses an account's compute after an unpublished usage limit. Until it is back, the site says it can't reach its data instead of guessing.</p>
+  <footer><p>Source: figures from the project's own test and audit runs, 10 and 18 December 2026.</p></footer>
 </div></section>
 
 <script>
